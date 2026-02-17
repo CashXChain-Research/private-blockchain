@@ -1,0 +1,103 @@
+{
+  // ============================================================================
+  // GENESIS BLOCK CONFIGURATION FOR PRIVATE ETHEREUM NETWORK
+  // ============================================================================
+  // This file uses JSONC format (JSON with Comments) for documentation.
+  // The actual genesis.json file is standard JSON without comments.
+  // ============================================================================
+
+  "config": {
+    // Network Configuration
+    // --------------------------------------------------------------------------
+    
+    // Chain ID: Unique identifier for this blockchain network
+    // Used to prevent replay attacks across different networks
+    // Value: 1515 (as specified)
+    "chainId": 1515,
+
+    // Ethereum Hard Fork Activation Blocks
+    // --------------------------------------------------------------------------
+    // All hard forks are activated at block 0, meaning the network starts
+    // with all modern Ethereum features enabled from the beginning.
+    
+    "homesteadBlock": 0,        // Homestead hard fork (March 2016)
+    "eip150Block": 0,           // EIP-150: Gas cost changes
+    "eip155Block": 0,           // EIP-155: Simple replay attack protection
+    "eip158Block": 0,           // EIP-158: State clearing
+    "byzantiumBlock": 0,        // Byzantium hard fork (October 2017)
+    "constantinopleBlock": 0,   // Constantinople hard fork (February 2019)
+    "petersburgBlock": 0,       // Petersburg hard fork (February 2019)
+    "istanbulBlock": 0,         // Istanbul hard fork (December 2019)
+    "berlinBlock": 0,           // Berlin hard fork (April 2021)
+    "londonBlock": 0,           // London hard fork (August 2021)
+
+    // Clique Consensus Engine Configuration
+    // --------------------------------------------------------------------------
+    // Clique is the Proof-of-Authority (PoA) consensus algorithm used for
+    // private Ethereum networks. It allows authorized validators to create blocks.
+    
+    "clique": {
+      // Period: Block time in seconds
+      // This determines how often new blocks are created
+      // Value: 5 seconds (as specified)
+      "period": 5,
+
+      // Epoch: Number of blocks after which the validator list is refreshed
+      // Validators can vote to add/remove other validators, and these votes
+      // are tallied every epoch. Value: 30000 blocks (~41.7 hours at 5s/block)
+      "epoch": 30000
+    }
+  },
+
+  // Difficulty: Mining difficulty (not used in PoA, but required field)
+  // --------------------------------------------------------------------------
+  // In Proof-of-Authority networks, difficulty is not meaningful since blocks
+  // are created by authorized validators, not through mining competition.
+  // Value: "0" (zero difficulty as specified)
+  "difficulty": "0",
+
+  // Gas Limit: Maximum gas allowed per block
+  // --------------------------------------------------------------------------
+  // This sets the upper bound for the total computational work that can be
+  // included in a single block. Higher values allow more transactions per block
+  // but require more computational resources to process.
+  // Value: 8000000 (8 million gas units as specified)
+  "gasLimit": "8000000",
+
+  // Extra Data: Clique-specific validator authorization data
+  // --------------------------------------------------------------------------
+  // Format: 0x + 32 bytes of zeros (64 hex chars) + validator addresses
+  // - First 32 bytes (64 hex characters): Reserved, must be zeros
+  // - Following bytes: Validator addresses (20 bytes each, 40 hex chars each)
+  //   Addresses should NOT include the "0x" prefix in this field
+  //
+  // Example with 2 validators:
+  //   0x0000...0000 + <validator1_address_no_0x> + <validator2_address_no_0x>
+  //
+  // IMPORTANT: Replace VALIDATOR1_ADDRESS_HERE and VALIDATOR2_ADDRESS_HERE
+  // with actual validator addresses (40 hex characters each, no 0x prefix)
+  //
+  // To get validator addresses:
+  //   1. Create accounts: geth account new --datadir ./validator1/data
+  //   2. List accounts: geth account list --datadir ./validator1/data
+  //   3. Extract address (remove 0x prefix and curly braces)
+  //   4. Replace placeholders in this field
+  "extraData": "0x0000000000000000000000000000000000000000000000000000000000000000VALIDATOR1_ADDRESS_HEREVALIDATOR2_ADDRESS_HERE",
+
+  // Alloc: Pre-allocated accounts with initial balances
+  // --------------------------------------------------------------------------
+  // This section allows you to pre-fund accounts at genesis. Useful for
+  // testing and development. Balances are specified in Wei (1 Ether = 10^18 Wei)
+  //
+  // Example: The account below receives 1,000,000 Ether at genesis
+  "alloc": {
+    "0x0000000000000000000000000000000000000001": {
+      // Balance in Wei: 1000000000000000000000000 = 1,000,000 ETH
+      "balance": "1000000000000000000000000"
+    }
+    // Add more accounts here as needed
+    // "0xYourAddressHere": {
+    //   "balance": "1000000000000000000000"  // 1000 ETH
+    // }
+  }
+}

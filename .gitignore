@@ -1,0 +1,18 @@
+# Blockchain data directories
+validator1/data/
+validator2/data/
+
+# Account files (contain sensitive information)
+validator1/account.txt
+validator2/account.txt
+
+# Keystore files
+validator1/data/keystore/
+validator2/data/keystore/
+
+# Geth logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
