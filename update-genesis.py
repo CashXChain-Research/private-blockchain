@@ -12,8 +12,10 @@ import os
 def get_validator_address(datadir):
     """Get the first validator address from the keystore."""
     try:
+        # Use full path to geth for Windows compatibility
+        geth_path = r'C:\Program Files\Geth\geth.exe'
         result = subprocess.run(
-            ['geth', 'account', 'list', '--datadir', datadir],
+            [geth_path, 'account', 'list', '--datadir', datadir],
             capture_output=True,
             text=True,
             check=True

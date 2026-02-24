@@ -1,18 +1,52 @@
-# Blockchain data directories
+# SECURITY: Blockchain data directories (contain private keys)
 validator1/data/
 validator2/data/
 
-# Account files (contain sensitive information)
+# SECURITY: Password files (contain plaintext passwords)
+validator1/password.txt
+validator2/password.txt
+*.password.txt
+.env
+.env.local
+
+# SECURITY: Account files (contain sensitive information)
 validator1/account.txt
 validator2/account.txt
+validator1/keystore/
+validator2/keystore/
 
-# Keystore files
-validator1/data/keystore/
-validator2/data/keystore/
+# SECURITY: JWT secrets for Engine API authentication
+*.jwt
+jwt-secret
+jwt-secret.txt
 
-# Geth logs
+# Geth logs (may contain sensitive debugging info)
 *.log
+logs/
+geth.log
+
+# Node modules and dependencies
+node_modules/
+__pycache__/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
 
 # OS files
 .DS_Store
 Thumbs.db
+*.tmp
+
+# Test files and backups
+test_*.py
+backup/
+*.backup
