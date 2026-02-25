@@ -4,7 +4,7 @@
 # This script starts the second validator node with Clique PoA consensus
 
 # Get the validator account address (first account in keystore)
-VALIDATOR_ADDRESS=$(geth account list --datadir ./data | head -n 1 | awk '{print $3}' | tr -d '{' | tr -d '}')
+VALIDATOR_ADDRESS=$(geth account list --datadir ./validator2/data | head -n 1 | awk '{print $3}' | tr -d '{' | tr -d '}')
 
 echo "Starting Validator 2 with address: $VALIDATOR_ADDRESS"
 echo "Network ID: 1515"
@@ -13,7 +13,7 @@ echo ""
 
 # Start the node
 geth \
-  --datadir ./data \
+  --datadir ./validator2/data \
   --networkid 1515 \
   --http \
   --http.addr "127.0.0.1" \
@@ -32,4 +32,7 @@ geth \
   --password ./password.txt \
   --mine \
   --miner.etherbase "$VALIDATOR_ADDRESS" \
+  --authrpc.addr "127.0.0.1" \
+  --authrpc.port 8552 \
+  --authrpc.vhosts "localhost" \
   --verbosity 3
